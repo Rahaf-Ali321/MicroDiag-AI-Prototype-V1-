@@ -109,7 +109,7 @@ main{padding:16px}
 .strip .credit,.thumbs .credit{display:none}
 /* 11. DEMO INTERFACE: placeholders, notices, status */
 .dot{background:#e0a94a}
-.stat div{margin:3px 0}.stat .demo{margin-top:8px;color:#fff;font-weight:600}
+.stat div{margin:3px 0}
 .notice{background:color-mix(in srgb,var(--wn) 14%,var(--sf));border:1px solid var(--wn);border-radius:var(--rd);padding:10px 14px;font-size:14px;margin-bottom:16px}
 .ph{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mu);background:var(--bg);border:2px dashed var(--ln);border-radius:var(--rd);padding:20px;aspect-ratio:4/3;position:relative;font-size:14px}
 .ph.tall{aspect-ratio:16/9}.ph.short{aspect-ratio:auto;min-height:90px}
@@ -119,3 +119,26 @@ main{padding:16px}
 .btn.planned{opacity:.6;border-style:dashed}
 .col .steps{flex-direction:column}.col .steps li{text-align:left}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* 12. NEW: Demo mode banner and form notices */
+.demo-banner{
+  background:color-mix(in srgb,var(--wn) 12%,var(--sf));
+  border:1px solid var(--wn);
+  border-radius:var(--rd);
+  padding:10px 14px;
+  font-size:13px;
+  color:var(--ink);
+  margin-bottom:16px;
+  text-align:center;
+}
+.demo-form-notice{
+  background:color-mix(in srgb,var(--wn) 10%,var(--sf));
+  border:1px solid var(--wn);
+  border-radius:var(--rd);
+  padding:8px 12px;
+  font-size:12px;
+  color:var(--wn);
+  margin-bottom:16px;
+  text-align:center;
+  font-weight:600;
+}
