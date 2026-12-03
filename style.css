@@ -122,17 +122,7 @@ main{padding:16px}
 .col .steps{flex-direction:column}.col .steps li{text-align:left}
 .btn:disabled{opacity:.65;cursor:not-allowed}
 
-/* 12. NEW: Demo mode banner and form notices */
-.demo-banner{
-  background:color-mix(in srgb,var(--wn) 12%,var(--sf));
-  border:1px solid var(--wn);
-  border-radius:var(--rd);
-  padding:10px 14px;
-  font-size:15px;
-  color:var(--ink);
-  margin-bottom:16px;
-  text-align:center;
-}
+/* 12. Form notices */
 .demo-form-notice{
   background:color-mix(in srgb,var(--wn) 10%,var(--sf));
   border:1px solid var(--wn);
