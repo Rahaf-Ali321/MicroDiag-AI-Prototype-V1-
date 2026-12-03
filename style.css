@@ -167,6 +167,6 @@ main{padding:16px}
 #v-results td{font-size:16px}
 #v-results .ph{font-size:17px}
 
-/* 15. LOGO next to the brand name */
+/* 15. LOGO next to the brand name (embedded in index.html) */
 .brand{display:flex;align-items:center;gap:10px}
 .brand .logo{width:42px;height:42px;border-radius:50%;background:#fff;flex:0 0 auto;object-fit:cover}
