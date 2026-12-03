@@ -18,6 +18,9 @@ let nextTest=1;
 const newTestId=()=>"T-"+String(nextTest++).padStart(4,"0");
 P.forEach(p=>p.t.forEach(t=>t.id=newTestId()));
 
+// Date field accepts English or Arabic digits and always stores YYYY-MM-DD in English digits.
+const dateEn=v=>{v=(v||"").replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).trim();return /^\d{4}-\d{2}-\d{2}$/.test(v)?v:today()};
+
 // ===== 3. STATE: what the user selected =====
 let sel="MD-0001",tid=0,cell=7;
 const cur=()=>P.find(p=>p.id===sel);
@@ -36,6 +39,7 @@ function show(v){
   $$(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
   $$(".nav").forEach(e=>e.classList.toggle("on",e.dataset.v===v));
   $("#title").textContent=titles[v];
+  $("#sideCap").classList.toggle("hide",v!=="live");
   try{location.hash=v}catch(e){}
   render()
 }
@@ -94,7 +98,7 @@ function openTestForm(){
 $("#bNewT").onclick=openTestForm;
 $("#tCancel").onclick=()=>$("#fT").classList.add("hide");
 $("#tAdd").onclick=()=>{
-  const p=cur(),t={id:newTestId(),d:$("#tDate").value||today(),s:$("#tSam").value};
+  const p=cur(),t={id:newTestId(),d:dateEn($("#tDate").value),s:$("#tSam").value};
   p.t.push(t);tid=p.t.length-1;
   $("#fT").classList.add("hide");
   render();

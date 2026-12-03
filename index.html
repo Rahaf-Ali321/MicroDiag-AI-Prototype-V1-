@@ -3,28 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MicroDiag AI · Demo interface</title>
+<title>MicroDiag AI · Interface</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="app">
 <!-- SIDEBAR: navigation buttons and system status -->
 <aside>
-  <div class="brand">Micro<b>Diag</b> AI</div><div class="sub">Demo interface</div>
-  <button class="nav on" data-v="live">◉&nbsp; Live capture</button>
-  <button class="nav" data-v="patients">☰&nbsp; Patients</button>
-  <button class="nav" data-v="results">◧&nbsp; Results</button>
-  <button class="nav" data-v="history">↺&nbsp; History</button>
+  <div class="brand"><img src="images/logo-icon.png" alt="MicroDiag AI logo" class="logo"><span>Micro<b>Diag</b> AI</span></div><div class="sub">Interface</div>
   <div class="stat">
     <div><span class="dot"></span>Camera not connected</div>
     <div><span class="dot"></span>Stage not connected</div>
     <div><span class="dot"></span>AI models pending</div>
   </div>
+  <button class="nav on" data-v="live">◉&nbsp; Live capture</button>
+  <button class="nav" data-v="patients">☰&nbsp; Patients</button>
+  <button class="nav" data-v="results">◧&nbsp; Results</button>
+  <button class="nav" data-v="history">↺&nbsp; History</button>
+  <div class="sidecap" id="sideCap">
+    <h2>Image capture control</h2>
+    <div class="sidecap-btns"><button class="btn pri planned" id="capNow">● Capture now</button><button class="btn planned" id="af">Auto-focus</button>
+      <select id="zoom" aria-label="Magnification"><option>10×</option><option selected>40×</option><option>100×</option></select></div>
+  </div>
 </aside>
 <!-- MAIN AREA: four pages, one visible at a time -->
 <main>
   <div class="top"><h1 id="title">Live capture</h1>
-    <div class="row"><span class="chip">Demo interface</span><select id="psel" aria-label="Active patient"></select></div></div>
+    <div class="row"><span class="chip">Interface</span><select id="psel" aria-label="Active patient"></select></div></div>
 
   <!-- Demo mode indicator -->
   <div class="demo-banner">This is a demonstration prototype. Hardware, AI models and permanent data storage are not connected.</div>
@@ -36,10 +41,8 @@
       <div class="col">
         <div class="ph tall"><span class="badge off">OFFLINE</span><div><b>No live image</b><br>Camera and stage are not connected.</div></div>
         <div class="cap" id="hud"></div>
-        <div class="card"><h2>Image capture control</h2>
-          <div class="row"><button class="btn pri planned" id="capNow">● Capture now</button><button class="btn planned" id="af">Auto-focus</button>
-            <select id="zoom" aria-label="Magnification"><option>10×</option><option selected>40×</option><option>100×</option></select></div>
-          <label class="l" style="margin-top:14px">Slide map · select a target field</label>
+        <div class="card">
+          <label class="l">Slide map · select a target field</label>
           <div class="map" id="map"></div>
           <div class="row"><button class="btn planned" id="mvCap">Move stage & capture</button><span class="mono" id="pos" style="font-size:13px"></span></div>
         </div>
@@ -70,7 +73,7 @@
         </div>
         <div class="card hide" id="fT"><h2>New test</h2>
           <div class="kv"><span>Patient</span><span class="mono" id="tWho"></span></div>
-          <div class="row" style="margin:10px 0"><select id="tSam"><option>Peripheral blood smear</option><option>Bone marrow aspirate</option></select><input id="tDate" type="date"></div>
+          <div class="row" style="margin:10px 0"><select id="tSam"><option>Peripheral blood smear</option><option>Bone marrow aspirate</option></select><input id="tDate" type="text" lang="en" dir="ltr" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" size="12"></div>
           <div class="row"><button class="btn pri" id="tAdd">Create test</button><button class="btn" id="tCancel">Cancel</button></div>
         </div>
         <div class="card"><h2>Patient record</h2><div class="kv" id="pdet"></div></div>
