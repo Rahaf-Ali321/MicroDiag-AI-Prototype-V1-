@@ -55,11 +55,11 @@ function render(){
   $("#pos").textContent=`Target: ${field(cell)}`;
   $("#map").innerHTML=Array.from({length:24},(_,i)=>`<button class="${i===cell?"on":""}" data-i="${i}">${field(i)}</button>`).join("");
   $$("#map button").forEach(b=>b.onclick=()=>{cell=+b.dataset.i;render()});
-  $("#pcard").innerHTML=kv([["ID",`<b class="mono">${p.id}</b>`],["Initials",p.ini],["Age / Sex",p.age+" / "+p.sex],["Sample",p.sam],["Symptoms",p.sym],["Record type","Demo Data"]]);
+  $("#pcard").innerHTML=kv([["ID",`<b class="mono">${p.id}</b>`],["Initials",p.ini],["Age / Sex",ageText(p)+" / "+p.sex],["Sample",p.sam],["Symptoms",p.sym],["Record type","Demo Data"]]);
   // patients page: list, record and previous tests
-  $("#ptb").innerHTML=sorted().filter(x=>(x.id+x.ini).toLowerCase().includes(q)).map(x=>`<tr data-id="${x.id}" class="${x.id===sel?"sel":""}"><td class="mono">${x.id}</td><td>${x.ini}</td><td>${x.age} / ${x.sex}</td><td>${x.sam}</td><td>${x.t.length?x.t[x.t.length-1].d:"—"}</td></tr>`).join("");
+  $("#ptb").innerHTML=sorted().filter(x=>(x.id+x.ini).toLowerCase().includes(q)).map(x=>`<tr data-id="${x.id}" class="${x.id===sel?"sel":""}"><td class="mono">${x.id}</td><td>${x.ini}</td><td>${ageText(x,true)} / ${x.sex}</td><td>${x.sam}</td><td>${x.t.length?x.t[x.t.length-1].d:"—"}</td></tr>`).join("");
   $$("#ptb tr").forEach(r=>r.onclick=()=>{sel=r.dataset.id;tid=Math.max(0,cur().t.length-1);render()});
-  $("#pdet").innerHTML=kv([["ID",`<b class="mono">${p.id}</b>`],["Initials",p.ini],["Age / Sex",p.age+" / "+p.sex],["Sample type",p.sam],["Symptoms",p.sym],["History",p.hist],
+  $("#pdet").innerHTML=kv([["ID",`<b class="mono">${p.id}</b>`],["Initials",p.ini],["Age / Sex",ageText(p)+" / "+p.sex],["Sample type",p.sam],["Symptoms",p.sym],["History",p.hist],
     ["Last test",p.t.length?p.t[p.t.length-1].d:"None"],["Record type","Demo Data (not a real record)"]]);
   const rows=[...p.t.keys()].reverse().map(i=>`<tr data-i="${i}"><td class="mono">${p.t[i].id}</td><td>${p.t[i].d}</td><td>${p.t[i].s}</td><td>0</td><td>${NOTCOMP}</td></tr>`).join("");
   $("#ptests").innerHTML=rows||'<tr><td colspan="5" class="cap">No tests yet. Press New Test.</td></tr>';
@@ -75,16 +75,37 @@ function render(){
 }
 
 // ===== 5. ACTIONS =====
+// Age: demo patients keep their stored age; new patients enter a date of birth and the age is calculated in years, months and days.
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function ageParts(dob){const n=new Date();let y=n.getFullYear()-dob.y,m=n.getMonth()-(dob.m-1),d=n.getDate()-dob.d;
+  if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  return[y,m,d]}
+function ageText(p,short){if(!p.dob)return p.age?String(p.age):"—";
+  const[y,m,d]=ageParts(p.dob);
+  return short?`${y}y ${m}m ${d}d`:`${y} years, ${m} months, ${d} days`}
+(function fillDob(){const opt=(t,v)=>`<option value="${v}"${v===""?" selected":""}>${t}</option>`;
+  $("#nDay").innerHTML=opt("Day","")+Array.from({length:31},(_,i)=>opt(i+1,i+1)).join("");
+  $("#nMon").innerHTML=opt("Month","")+MONTHS.map((m,i)=>opt(m,i+1)).join("");
+  const y=new Date().getFullYear();
+  $("#nYear").innerHTML=opt("Year","")+Array.from({length:121},(_,i)=>opt(y-i,y-i)).join("")})();
+
 // New Patient: adds a demo patient record to this page only (the system assigns the next ID).
 $("#bNewP").onclick=()=>{$("#fT").classList.add("hide");$("#fP").classList.remove("hide");$("#nIni").focus()};
 $("#nCancel").onclick=()=>$("#fP").classList.add("hide");
 $("#nAdd").onclick=()=>{
   const ini=$("#nIni").value.trim();
   if(!ini){toast("Enter the patient initials");return}
+  const dd=+$("#nDay").value,mm=+$("#nMon").value,yy=+$("#nYear").value;
+  let dob=null;
+  if(dd||mm||yy){
+    const dt=new Date(yy,mm-1,dd);
+    if(!(dd&&mm&&yy)||dt.getDate()!==dd||dt.getMonth()!==mm-1||dt>new Date()){toast("Select a valid date of birth (day, month and year)");return}
+    dob={y:yy,m:mm,d:dd}}
   const id="MD-"+String(P.length+1).padStart(4,"0");
-  P.push({id,ini,age:+$("#nAge").value||0,sex:$("#nSex").value,sam:$("#nSam").value,sym:$("#nSym").value||"—",hist:$("#nHist").value||"—",t:[]});
+  P.push({id,ini,dob,age:0,sex:$("#nSex").value,sam:$("#nSam").value,sym:$("#nSym").value||"—",hist:$("#nHist").value||"—",t:[]});
   sel=id;tid=0;
-  ["#nIni","#nAge","#nSym","#nHist"].forEach(s=>$(s).value="");
+  ["#nIni","#nSym","#nHist"].forEach(s=>$(s).value="");["#nDay","#nMon","#nYear"].forEach(s=>$(s).value="");
   $("#fP").classList.add("hide");
   render();
   toast(`Demo patient ${id} added to this page. It is not saved.`)
