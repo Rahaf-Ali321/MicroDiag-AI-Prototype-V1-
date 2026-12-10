@@ -75,15 +75,15 @@ function render(){
 }
 
 // ===== 5. ACTIONS =====
-// Age: demo patients keep their stored age; new patients enter a date of birth and the age is calculated in years, months and days.
+// Age: demo patients keep their stored age; new patients enter a date of birth and the age is calculated and shown in years only.
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function ageParts(dob){const n=new Date();let y=n.getFullYear()-dob.y,m=n.getMonth()-(dob.m-1),d=n.getDate()-dob.d;
   if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}
   if(m<0){y--;m+=12}
   return[y,m,d]}
-function ageText(p,short){if(!p.dob)return p.age?String(p.age):"—";
-  const[y,m,d]=ageParts(p.dob);
-  return short?`${y}y ${m}m ${d}d`:`${y} years, ${m} months, ${d} days`}
+function ageText(p){if(!p.dob)return p.age?String(p.age):"—";
+  const[y]=ageParts(p.dob);
+  return String(y)}
 (function fillDob(){const opt=(t,v)=>`<option value="${v}"${v===""?" selected":""}>${t}</option>`;
   $("#nDay").innerHTML=opt("Day","")+Array.from({length:31},(_,i)=>opt(i+1,i+1)).join("");
   $("#nMon").innerHTML=opt("Month","")+MONTHS.map((m,i)=>opt(m,i+1)).join("");
