@@ -58,11 +58,12 @@
       <button class="btn" id="bNewT">+ New Test</button>
     </div>
     <div class="g2">
-      <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Patient list · sorted by ID</h2><input id="q" placeholder="Search ID or initials"></div>
+      <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Patient list · sorted by ID</h2><input id="q" placeholder="Search ID, initials or full name"></div>
         <div class="wrap"><table><thead><tr><th>ID</th><th>Initials</th><th>Age/Sex</th><th>Sample</th><th>Last test</th></tr></thead><tbody id="ptb"></tbody></table></div></div>
       <div class="col">
         <div class="card hide" id="fP"><h2>New patient</h2>
-          <div class="row"><input id="nIni" placeholder="Initials" size="6"><select id="nSex"><option>M</option><option>F</option></select></div>
+          <div class="row"><input id="nIni" placeholder="Full name (as on ID)" autocomplete="off" style="flex:1;min-width:0"><select id="nSex"><option>M</option><option>F</option></select></div>
+          <div class="cap" style="margin-top:4px">Only the initials are displayed. The full name is kept hidden and used for search only.</div>
           <label class="l" style="margin-top:8px">Date of birth</label>
           <div class="row"><select id="nDay" aria-label="Day"></select><select id="nMon" aria-label="Month"></select><select id="nYear" aria-label="Year"></select></div>
           <div class="row" style="margin-top:8px"><select id="nSam"><option>Peripheral blood smear</option><option>Bone marrow aspirate</option></select></div>

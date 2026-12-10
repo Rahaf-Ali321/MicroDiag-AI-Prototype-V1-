@@ -45,7 +45,7 @@ function show(v){
 }
 $$(".nav").forEach(b=>b.onclick=()=>show(b.dataset.v));
 function render(){
-  const p=cur(),q=$("#q").value.toLowerCase();
+  const p=cur(),q=$("#q").value;
   $("#psel").innerHTML=sorted().map(x=>`<option value="${x.id}" ${x.id===sel?"selected":""}>${x.id} · ${x.ini}</option>`).join("");
   $("#k1").textContent=P.length;
   $("#k2").textContent=P.reduce((s,x)=>s+x.t.length,0);
@@ -57,7 +57,7 @@ function render(){
   $$("#map button").forEach(b=>b.onclick=()=>{cell=+b.dataset.i;render()});
   $("#pcard").innerHTML=kv([["ID",`<b class="mono">${p.id}</b>`],["Initials",p.ini],["Age / Sex",ageText(p)+" / "+p.sex],["Sample",p.sam],["Symptoms",p.sym],["Record type","Demo Data"]]);
   // patients page: list, record and previous tests
-  $("#ptb").innerHTML=sorted().filter(x=>(x.id+x.ini).toLowerCase().includes(q)).map(x=>`<tr data-id="${x.id}" class="${x.id===sel?"sel":""}"><td class="mono">${x.id}</td><td>${x.ini}</td><td>${ageText(x,true)} / ${x.sex}</td><td>${x.sam}</td><td>${x.t.length?x.t[x.t.length-1].d:"—"}</td></tr>`).join("");
+  $("#ptb").innerHTML=sorted().filter(x=>matches(x,q)).map(x=>`<tr data-id="${x.id}" class="${x.id===sel?"sel":""}"><td class="mono">${x.id}</td><td>${x.ini}</td><td>${ageText(x,true)} / ${x.sex}</td><td>${x.sam}</td><td>${x.t.length?x.t[x.t.length-1].d:"—"}</td></tr>`).join("");
   $$("#ptb tr").forEach(r=>r.onclick=()=>{sel=r.dataset.id;tid=Math.max(0,cur().t.length-1);render()});
   $("#pdet").innerHTML=kv([["ID",`<b class="mono">${p.id}</b>`],["Initials",p.ini],["Age / Sex",ageText(p)+" / "+p.sex],["Sample type",p.sam],["Symptoms",p.sym],["History",p.hist],
     ["Last test",p.t.length?p.t[p.t.length-1].d:"None"],["Record type","Demo Data (not a real record)"]]);
@@ -90,12 +90,18 @@ function ageText(p){if(!p.dob)return p.age?String(p.age):"—";
   const y=new Date().getFullYear();
   $("#nYear").innerHTML=opt("Year","")+Array.from({length:121},(_,i)=>opt(y-i,y-i)).join("")})();
 
+// Search: matches the patient ID, the initials (with or without dots) or the full name. The full name is never displayed.
+const norm=s=>(s||"").toLowerCase().replace(/[.\s]/g,"");
+const matches=(x,q)=>{const nq=norm(q);return[x.id,x.ini,x.name].some(f=>norm(f).includes(nq))};
+// Initials: the specialist types the full name; only the initials (e.g. "Ahmed Khalid Saleh" -> "A.K.S.") are shown in the record; the full name is stored hidden for search only.
+const initials=n=>n.split(/[\s\-]+/).filter(Boolean).map(w=>Array.from(w)[0].toUpperCase()+".").join("");
 // New Patient: adds a demo patient record to this page only (the system assigns the next ID).
 $("#bNewP").onclick=()=>{$("#fT").classList.add("hide");$("#fP").classList.remove("hide");$("#nIni").focus()};
 $("#nCancel").onclick=()=>$("#fP").classList.add("hide");
 $("#nAdd").onclick=()=>{
-  const ini=$("#nIni").value.trim();
-  if(!ini){toast("Enter the patient initials");return}
+  const full=$("#nIni").value.trim();
+  if(!full){toast("Enter the patient full name");return}
+  const ini=initials(full);
   const dd=+$("#nDay").value,mm=+$("#nMon").value,yy=+$("#nYear").value;
   let dob=null;
   if(dd||mm||yy){
@@ -103,7 +109,7 @@ $("#nAdd").onclick=()=>{
     if(!(dd&&mm&&yy)||dt.getDate()!==dd||dt.getMonth()!==mm-1||dt>new Date()){toast("Select a valid date of birth (day, month and year)");return}
     dob={y:yy,m:mm,d:dd}}
   const id="MD-"+String(P.length+1).padStart(4,"0");
-  P.push({id,ini,dob,age:0,sex:$("#nSex").value,sam:$("#nSam").value,sym:$("#nSym").value||"—",hist:$("#nHist").value||"—",t:[]});
+  P.push({id,ini,name:full,dob,age:0,sex:$("#nSex").value,sam:$("#nSam").value,sym:$("#nSym").value||"—",hist:$("#nHist").value||"—",t:[]});
   sel=id;tid=0;
   ["#nIni","#nSym","#nHist"].forEach(s=>$(s).value="");["#nDay","#nMon","#nYear"].forEach(s=>$(s).value="");
   $("#fP").classList.add("hide");
