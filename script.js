@@ -89,6 +89,9 @@ function ageText(p){if(!p.dob)return p.age?String(p.age):"—";
   $("#nMon").innerHTML=opt("Month","")+MONTHS.map((m,i)=>opt(m,i+1)).join("");
   const y=new Date().getFullYear();
   $("#nYear").innerHTML=opt("Year","")+Array.from({length:121},(_,i)=>opt(y-i,y-i)).join("")})();
+// Enter moves on: Day -> Month -> Year -> Sample, so the specialist can type or pick each value and press Enter.
+[["#nDay","#nMon"],["#nMon","#nYear"],["#nYear","#nSam"]].forEach(([a,b])=>$(a).addEventListener("keydown",e=>{
+  if(e.key==="Enter"){e.preventDefault();$(b).focus()}}));
 
 // Search: matches the patient ID, the initials (with or without dots) or the full name. The full name is never displayed.
 const norm=s=>(s||"").toLowerCase().replace(/[.\s]/g,"");
